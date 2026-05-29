@@ -1,0 +1,233 @@
+/*
+    ============================================================
+    MENTIONS LÉGALES - Page d'informations légales
+    ============================================================
+    Affiche les sections de mentions légales avec :
+    - Section intro (titre + sous-titre)
+    - Articles de mentions (cartes avec bordure gauche)
+    - Listes à puces personnalisées
+    - Responsive mobile/tablette/desktop
+*/
+
+/* SECTION INTRO - En-tête avec dégradé rose */
+.intro {
+  background: linear-gradient(135deg, var(--rose-fond) 0%, #f9f9f9 100%);
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro .titre h1 {
+  font-family: "Lora", serif;
+  font-size: 50px;
+  color: var(--texte-noir);
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.intro .p-intro {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.intro .p-intro p {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+  line-height: 1.6;
+}
+
+/* CONTENU PRINCIPAL - Conteneur et disposition articles */
+.main-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px 20px;
+}
+
+.mentions-section {
+  width: 100%;
+}
+
+/* ARTICLES MENTIONS - Cartes avec bordure gauche orange */
+.mentions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* ARTICLES MENTIONS - Cartes avec bordure gauche orange */
+.mentions-article {
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: 10px;
+  border-left: 4px solid var(--orange-header);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.mentions-article:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.mentions-article h2 {
+  font-family: "Lora", serif;
+  font-size: 28px;
+  color: var(--orange-header);
+  font-weight: normal;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--rose-fond);
+}
+
+/* PARAGRAPHES - Texte contenu article */
+.mentions-article p {
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  color: var(--texte-noir);
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.mentions-article p:last-child {
+  margin-bottom: 0;
+}
+
+/* LISTES À PUCES PERSONNALISÉES - Points orange */
+.mentions-article ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 15px 0;
+}
+
+.mentions-article ul li {
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  color: var(--texte-noir);
+  line-height: 1.8;
+  padding-left: 25px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.mentions-article ul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--orange-header);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* LIENS - Orange avec underline au survol */
+.mentions-article a {
+  color: var(--orange-header);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.mentions-article a:hover {
+  color: var(--orange);
+  border-bottom: 1px solid var(--orange);
+}
+
+strong {
+  color: var(--orange-header);
+  font-weight: 600;
+}
+
+/* RESPONSIVE - Tablette et mobile */
+@media (max-width: 1100px) {
+  .intro .titre h1 {
+    font-size: 44px;
+  }
+
+  .mentions-article {
+    padding: 25px;
+  }
+
+  .mentions-article h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro {
+    padding: 30px 15px;
+    margin-bottom: 30px;
+  }
+
+  .intro .titre h1 {
+    font-size: 38px;
+  }
+
+  .intro .p-intro p {
+    font-size: 18px;
+  }
+
+  .main-content {
+    padding: 0 15px 40px 15px;
+  }
+
+  .mentions-container {
+    gap: 25px;
+  }
+
+  .mentions-article {
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .mentions-article h2 {
+    font-size: 22px;
+  }
+
+  .mentions-article p {
+    font-size: 17px;
+  }
+
+  .mentions-article ul li {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro {
+    padding: 25px 12px;
+    margin-bottom: 25px;
+  }
+
+  .intro .titre h1 {
+    font-size: 30px;
+  }
+
+  .intro .p-intro p {
+    font-size: 16px;
+  }
+
+  .main-content {
+    padding: 0 12px 30px 12px;
+  }
+
+  .mentions-container {
+    gap: 20px;
+  }
+
+  .mentions-article {
+    padding: 18px;
+    border-radius: 6px;
+  }
+
+  .mentions-article h2 {
+    font-size: 20px;
+  }
+
+  .mentions-article p {
+    font-size: 16px;
+  }
+
+  .mentions-article ul li {
+    font-size: 16px;
+  }
+}

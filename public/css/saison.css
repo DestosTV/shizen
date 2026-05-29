@@ -1,0 +1,353 @@
+/*
+    ============================================================
+    PAGE SAISON - Détail complet d'une saison de voyage
+    ============================================================
+    Affiche la page détail d'une saison avec :
+    - Section intro (titre + sous-titre + bouton retour)
+    - Image hero principale
+    - Contenu principal (h2, h3, paragraphes, liste pucées)
+    - Section vidéo avec description
+    - Responsive mobile/tablette/desktop
+*/
+
+/* ===== PAGE SAISON ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  color: var(--texte-noir);
+  background-color: var(--rose-fond);
+  min-height: calc(100vh - 200px);
+  padding: 50px 20px;
+}
+
+/* SECTION INTRO - Bouton retour, titre, description */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+  gap: 30px;
+}
+
+.btn-retour-saison {
+  align-self: flex-start;
+  background-color: var(--rouge);
+  color: var(--texte-blanc);
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-bottom: 30px;
+}
+
+.btn-retour-saison:hover {
+  background-color: #8b1a1a;
+  transform: translateX(-3px);
+}
+
+.btn-retour-saison:active {
+  transform: translateX(0);
+}
+
+.titre h1 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 48px;
+  font-weight: normal;
+  color: var(--texte-noir);
+  background-color: var(--rose-titre);
+  color: var(--texte-blanc);
+  padding: 15px 30px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.p-intro {
+  max-width: 900px;
+  text-align: center;
+}
+
+.p-intro p {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+  line-height: 1.6;
+}
+
+/* CONTENU PRINCIPAL - Conteneur avec padding */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.saison-section {
+  background-color: white;
+  border-radius: 15px;
+  padding: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.saison-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* IMAGE HERO - Image principale de la saison */
+.saison-image {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.saison-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* CONTENU TEXTE - Titres, paragraphes, listes */
+.saison-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.saison-content h2 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 36px;
+  font-weight: normal;
+  color: var(--rouge);
+  border-bottom: 3px solid var(--orange);
+  padding-bottom: 15px;
+}
+
+.saison-content h3 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 28px;
+  font-weight: normal;
+  color: var(--texte-noir);
+  margin-top: 25px;
+}
+
+.saison-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.saison-text p {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.saison-characteristics {
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.saison-characteristics li {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+  padding-left: 25px;
+  position: relative;
+}
+
+.saison-characteristics li::before {
+  content: "▪";
+  color: var(--orange);
+  font-size: 20px;
+  position: absolute;
+  left: 0;
+}
+
+/* SECTION VID\u00c9O - Vid\u00e9o avec description */
+.saison-video {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 2px solid var(--rose-fond);
+}
+
+.saison-video h2 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 32px;
+  font-weight: normal;
+  color: var(--rouge);
+}
+
+.video-description {
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.video-section {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.video-section video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background-color: #000;
+}
+
+/* RESPONSIVE - Tablette et mobile */
+@media (max-width: 1100px) {
+  .titre h1 {
+    font-size: 42px;
+  }
+
+  .saison-section {
+    padding: 40px;
+  }
+
+  .saison-content h2 {
+    font-size: 32px;
+  }
+
+  .saison-content h3 {
+    font-size: 23px;
+  }
+
+  .saison-text p {
+    font-size: 17px;
+  }
+
+  .saison-characteristics li {
+    font-size: 17px;
+  }
+
+  .saison-video h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 30px 15px;
+  }
+
+  .titre h1 {
+    font-size: 36px;
+    padding: 12px 24px;
+  }
+
+  .p-intro p {
+    font-size: 18px;
+  }
+
+  .saison-section {
+    padding: 30px 20px;
+    border-radius: 12px;
+  }
+
+  .saison-content h2 {
+    font-size: 28px;
+  }
+
+  .saison-content h3 {
+    font-size: 22px;
+  }
+
+  .saison-text p {
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .saison-characteristics li {
+    font-size: 16px;
+  }
+
+  .saison-video h2 {
+    font-size: 24px;
+  }
+
+  .video-container {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 20px 10px;
+  }
+
+  .titre h1 {
+    font-size: 28px;
+    padding: 10px 20px;
+  }
+
+  .p-intro p {
+    font-size: 16px;
+  }
+
+  .saison-section {
+    padding: 20px 15px;
+    border-radius: 10px;
+  }
+
+  .saison-container {
+    gap: 30px;
+  }
+
+  .saison-content h2 {
+    font-size: 24px;
+  }
+
+  .saison-content h3 {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+
+  .saison-text p {
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .saison-characteristics li {
+    font-size: 15px;
+    padding-left: 20px;
+  }
+
+  .saison-video {
+    margin-top: 30px;
+    padding-top: 30px;
+  }
+
+  .saison-video h2 {
+    font-size: 20px;
+  }
+
+  .video-container {
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -1,0 +1,229 @@
+/*
+    ============================================================
+    PAGE FAQ - Questions fréquemment posées
+    ============================================================
+    Affiche une liste d'accordéons avec :
+    - Titre et sous-titre (dégradé rose)
+    - Cartes items avec question/réponse cliquables
+    - Animation d'expansion (max-height et rotation icône)
+    - Responsive mobile/tablette/desktop
+*/
+
+/* CONTENEUR PRINCIPAL - Dégradé rose et padding */
+.faq-container {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #fad8dd 0%, #f5f5f5 100%);
+  min-height: 80vh;
+}
+
+.faq-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* TITRE ET SOUS-TITRE - Centré et rose */
+.faq-title {
+  font-family: "Lora", serif;
+  font-size: 48px;
+  color: var(--rose-titre);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.faq-subtitle {
+  font-family: "Raleway", sans-serif;
+  font-size: 21px;
+  color: var(--texte-noir);
+  text-align: center;
+  margin-bottom: 50px;
+  opacity: 0.8;
+}
+
+/* CONTENU FAQ - Conteneur flex pour cartes */
+.faq-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ITEMS ACCORDÉON - Cartes cliquables avec shadow */
+.faq-item {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* QUESTION - Bouton texte + icône rotative */
+.faq-question {
+  width: 100%;
+  padding: 22px 30px;
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  font-family: "Raleway", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--texte-noir);
+}
+
+.faq-question:hover {
+  background-color: #f9f9f9;
+}
+
+.faq-question.active {
+  background-color: var(--rose-nav-footer);
+  color: var(--texte-noir);
+}
+
+.question-text {
+  text-align: left;
+  flex: 1;
+}
+
+/* ICÔNE QUESTION - Plus qui tourne en X (45deg) */
+.faq-icon {
+  font-size: 28px;
+  transition: transform 0.3s ease;
+  margin-left: 15px;
+  flex-shrink: 0;
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.faq-question.active .faq-icon {
+  transform: rotate(45deg);
+  color: var(--rouge);
+}
+
+/* RÉPONSE - Accordion collapsible avec animation */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  background-color: #fafafa;
+}
+
+.faq-answer.active {
+  max-height: 500px;
+  padding: 0 30px 25px 30px;
+}
+
+.faq-answer p {
+  font-family: "Raleway", sans-serif;
+  font-size: 19px;
+  color: var(--texte-noir);
+  line-height: 1.7;
+  margin: 0;
+  text-align: justify;
+}
+
+/* RESPONSIVE - Tablette et mobile */
+@media (max-width: 1200px) {
+  .faq-container {
+    padding: 50px 20px;
+  }
+
+  .faq-title {
+    font-size: 42px;
+  }
+
+  .faq-subtitle {
+    font-size: 19px;
+    margin-bottom: 40px;
+  }
+
+  .faq-section {
+    max-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-container {
+    padding: 40px 15px;
+  }
+
+  .faq-title {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .faq-subtitle {
+    font-size: 18px;
+    margin-bottom: 35px;
+  }
+
+  .faq-section {
+    max-width: 100%;
+  }
+
+  .faq-question {
+    padding: 18px 20px;
+    font-size: 19px;
+  }
+
+  .faq-icon {
+    font-size: 24px;
+  }
+
+  .faq-answer.active {
+    padding: 0 20px 20px 20px;
+  }
+
+  .faq-answer p {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-container {
+    padding: 30px 12px;
+    min-height: auto;
+  }
+
+  .faq-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .faq-subtitle {
+    font-size: 17px;
+    margin-bottom: 30px;
+  }
+
+  .faq-content {
+    gap: 12px;
+  }
+
+  .faq-question {
+    padding: 15px 15px;
+    font-size: 18px;
+  }
+
+  .faq-icon {
+    font-size: 20px;
+    margin-left: 10px;
+  }
+
+  .faq-answer.active {
+    padding: 0 15px 15px 15px;
+  }
+
+  .faq-answer p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+}

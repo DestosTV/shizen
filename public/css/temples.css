@@ -1,0 +1,435 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*
+    ============================================================
+    PAGE TEMPLES - Liste des temples avec grille et classement
+    ============================================================
+    Affiche :
+    - Titre et description intro
+    - Grille de cartes temples (responsive 3→2→1 colonnes)
+    - Classement/ranking circulaire orange sur chaque carte
+    - Image, localisation, description, bouton détails
+    - Responsive multiple breakpoints (1600px à 480px)
+*/
+
+/* MAIN - Main sur fond rose */
+main {
+  color: var(--texte-noir);
+  background-color: var(--rose-fond);
+}
+
+/* INTRO - Titre et description */
+/* INTRO CSS */
+
+h1 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 44px;
+  font-weight: normal;
+  color: var(--texte-noir);
+}
+
+.titre {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+p {
+  font-family: "Raleway", sans-serif;
+  color: var(--texte-noir);
+  font-size: 24px;
+  line-height: 31px;
+}
+
+.p-intro {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.p-intro p {
+  max-width: 1200px;
+  text-align: center;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+/* SECTION TEMPLES - Contenu principal avec grille */
+/* TEMPLES SECTION CSS */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.temples-section {
+  width: 100%;
+  max-width: 1600px;
+}
+
+h2 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 34px;
+  font-weight: normal;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+/* GRILLE TEMPLES - Cartes responsive avec image + info */
+.temples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.temple-card {
+  background-color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.temple-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.temple-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.temple-rank {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: var(--orange);
+  color: var(--texte-blanc);
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 28px;
+  font-weight: bold;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.temple-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.temple-info {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+h3 {
+  font-family: "Lora", serif;
+  font-size: 28px;
+  color: var(--texte-noir);
+  font-weight: normal;
+}
+
+.temple-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: var(--texte-noir);
+  font-style: italic;
+}
+
+.picto-location {
+  width: 20px;
+  height: 20px;
+}
+
+.temple-description {
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--texte-noir);
+  flex-grow: 1;
+}
+
+.btn-details {
+  background-color: var(--rouge);
+  color: var(--texte-blanc);
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: auto;
+}
+
+.btn-details:hover {
+  background-color: #8b1a1a;
+  transform: translateY(-2px);
+}
+
+.btn-details:active {
+  transform: translateY(0);
+}
+
+.no-temples {
+  text-align: center;
+  font-size: 22px;
+  color: var(--texte-noir);
+  padding: 40px;
+  grid-column: 1 / -1;
+}
+
+/* RESPONSIVE - Breakpoints 1600px \u00e0 480px */
+/* RESPONSIVE */
+
+@media (max-width: 1600px) {
+  .temples-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 35px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  p {
+    font-size: 22px;
+  }
+
+  .temple-description {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .temples-grid {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+  }
+
+  .temple-rank {
+    font-size: 26px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .temple-img {
+    height: 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .temples-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .main-content {
+    padding: 30px 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .temples-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .main-content {
+    padding: 30px 15px;
+  }
+
+  h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  .temple-img {
+    height: 320px;
+  }
+
+  .temple-description {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .titre {
+    padding-top: 40px;
+    padding-bottom: 15px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 26px;
+    padding-bottom: 25px;
+  }
+
+  h3 {
+    font-size: 23px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .p-intro p {
+    padding-top: 15px;
+    padding-bottom: 25px;
+  }
+
+  .temple-rank {
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .temple-img {
+    height: 280px;
+  }
+
+  .temple-info {
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .temple-location {
+    font-size: 18px;
+  }
+
+  .temple-description {
+    font-size: 17px;
+  }
+
+  .btn-details {
+    font-size: 17px;
+    padding: 10px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .titre {
+    padding-top: 30px;
+    padding-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+    padding-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 21px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .main-content {
+    padding: 25px 10px;
+  }
+
+  .temples-grid {
+    gap: 25px;
+  }
+
+  .temple-rank {
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .temple-img {
+    height: 250px;
+  }
+
+  .temple-info {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .temple-location {
+    font-size: 17px;
+  }
+
+  .picto-location {
+    width: 18px;
+    height: 18px;
+  }
+
+  .temple-description {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .btn-details {
+    font-size: 16px;
+    padding: 10px 16px;
+  }
+}

@@ -1,0 +1,293 @@
+/* Liste Boutique - Grille articles avec filtres
+ * Affiche tous les produits en cartes filtrables
+ * Cohérent avec boutique.view.php
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  color: var(--texte-noir);
+  background-color: var(--rose-fond);
+  min-height: calc(100vh - 200px);
+  padding: 50px 20px;
+}
+
+/* HEADER - Titre et introduction */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.titre {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.titre h1 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 44px;
+  font-weight: normal;
+  color: var(--texte-noir);
+  background-color: var(--rose-titre);
+  color: var(--texte-blanc);
+  padding: 15px 30px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+.p-intro {
+  max-width: 900px;
+  text-align: center;
+}
+
+.p-intro p {
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  line-height: 31px;
+  color: var(--texte-noir);
+}
+
+/* GRILLE BOUTIQUE - Layout et filtres */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.boutique-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.boutique-section h2 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 34px;
+  font-weight: normal;
+  color: var(--texte-noir);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+/* BOUTONS FILTRES - Catégories produits */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  font-family: "Raleway", sans-serif;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 2px solid var(--rose-nav-footer);
+  background-color: white;
+  color: var(--texte-noir);
+  border-radius: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.filter-btn:hover {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  background-color: #fff5f5;
+}
+
+.filter-btn.active {
+  background-color: var(--rouge);
+  color: white;
+  border-color: var(--rouge);
+}
+
+/* CARTES ARTICLES - Grille produits responsive */
+.boutique-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.article-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* CARTE ARTICLE - Blanc, titre, catégorie, prix */
+.article-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+}
+
+.article-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(210, 105, 30, 0.15);
+}
+
+/* CONTENU CARTE - Texte article */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-card h3 {
+  font-family: "Lora", serif;
+  font-size: 22px;
+  color: var(--texte-noir);
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.categorie {
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.prix {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 24px;
+  color: var(--rouge);
+  font-weight: normal;
+  margin-top: 10px;
+}
+
+.no-articles {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: #999;
+  text-align: center;
+  padding: 40px;
+  grid-column: 1 / -1;
+}
+
+/* RESPONSIVE - Ajustements grille et polices par breakpoint */
+@media (max-width: 1200px) {
+  .boutique-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .titre h1 {
+    font-size: 36px;
+  }
+
+  .p-intro p {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .boutique-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .titre h1 {
+    font-size: 32px;
+  }
+
+  .boutique-section h2 {
+    font-size: 28px;
+  }
+
+  .article-card {
+    padding: 20px;
+    min-height: 180px;
+  }
+
+  .article-card h3 {
+    font-size: 18px;
+  }
+
+  .prix {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .boutique-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+  }
+
+  .titre h1 {
+    font-size: 28px;
+    padding: 12px 20px;
+  }
+
+  .p-intro p {
+    font-size: 18px;
+  }
+
+  .article-card {
+    padding: 18px;
+    min-height: 160px;
+  }
+
+  .article-card h3 {
+    font-size: 16px;
+  }
+
+  .categorie {
+    font-size: 12px;
+  }
+
+  .prix {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .boutique-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .titre h1 {
+    font-size: 24px;
+    padding: 10px 15px;
+  }
+
+  .p-intro p {
+    font-size: 16px;
+  }
+
+  .article-card {
+    padding: 15px;
+    min-height: 140px;
+  }
+
+  .article-card h3 {
+    font-size: 15px;
+  }
+
+  .prix {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 30px 15px;
+  }
+}

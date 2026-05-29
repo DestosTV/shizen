@@ -1,0 +1,6 @@
+# Ignorer les vidéos lourdes du dossier public
+public/video/
+
+# Ignorer les fichiers de configuration sensibles si tu en as (ex: paramètres de base de données)
+.env
+config.local.php

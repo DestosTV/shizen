@@ -1,0 +1,894 @@
+/* ========== ADMIN CONTAINER ========== */
+.admin-container {
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #db9898;
+    padding-bottom: 20px;
+}
+
+.admin-header h1 {
+    font-family: "Sawarabi Mincho", serif;
+    font-size: 36px;
+    color: var(--texte-noir);
+    margin: 0;
+}
+
+.btn-logout {
+    background-color: #d32f2f;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #b71c1c;
+}
+
+/* ========== FLASH MESSAGES ========== */
+.success-message,
+.error-message {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    animation: slideIn 0.3s ease;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ========== ADMIN CONTENT LAYOUT ========== */
+.admin-content {
+    display: flex;
+    gap: 30px;
+}
+
+.admin-sidebar {
+    flex: 0 0 200px;
+    min-height: 500px;
+}
+
+.admin-main {
+    flex: 1;
+}
+
+/* ========== SIDEBAR NAVIGATION ========== */
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: "Raleway", sans-serif;
+    font-size: 15px;
+    color: var(--texte-noir);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.nav-btn:hover {
+    background-color: #efefef;
+    border-color: #db9898;
+}
+
+.nav-btn.active {
+    background-color: #db9898;
+    color: white;
+    border-color: #db9898;
+    font-weight: 600;
+}
+
+/* ========== ADMIN SECTIONS ========== */
+.admin-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.admin-section h2 {
+    font-family: "Sawarabi Mincho", serif;
+    font-size: 28px;
+    color: var(--texte-noir);
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #db9898;
+    padding-bottom: 10px;
+}
+
+.no-data {
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    color: #999;
+    text-align: center;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+/* ========== AVIS EN ATTENTE ========== */
+.avis-attente-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.avis-attente-item {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.3s ease;
+}
+
+.avis-attente-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.avis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+}
+
+.avis-header h3 {
+    font-family: "Raleway", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--texte-noir);
+    margin: 0 0 0 0;
+    flex: 1;
+}
+
+.avis-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.note-stars {
+    font-size: 18px;
+    color: #ffc107;
+}
+
+.note-value {
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.avis-content {
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+.avis-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ========== BUTTONS ========== */
+.btn-validate,
+.btn-delete,
+.btn-submit,
+.btn-detail,
+.btn-small-delete {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    font-family: "Raleway", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-validate {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-validate:hover {
+    background-color: #45a049;
+}
+
+.btn-delete {
+    background-color: #d32f2f;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #b71c1c;
+}
+
+.btn-submit {
+    background-color: #db9898;
+    color: white;
+    padding: 14px 24px;
+    font-size: 18px;
+    width: auto;
+}
+
+.btn-submit:hover {
+    background-color: #c97b7b;
+}
+
+.btn-detail {
+    background-color: #2196f3;
+    color: white;
+}
+
+.btn-detail:hover {
+    background-color: #0b7dda;
+}
+
+.btn-small-delete {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* ========== AVIS GRID ========== */
+.avis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.avis-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.avis-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.avis-card-note {
+    margin-bottom: 10px;
+}
+
+.avis-card h3 {
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--texte-noir);
+    margin: 0 0 10px 0;
+    min-height: 40px;
+}
+
+.avis-card p {
+    font-family: "Raleway", sans-serif;
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 15px 0;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.avis-card .btn-detail {
+    width: 100%;
+    text-align: center;
+}
+
+/* ========== PAGINATION ========== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.page-link,
+.page-current {
+    padding: 8px 12px;
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #db9898;
+    color: #db9898;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.page-link:hover {
+    background-color: #db9898;
+    color: white;
+}
+
+.page-current {
+    background-color: #db9898;
+    color: white;
+    border-color: #db9898;
+    font-weight: 600;
+    cursor: default;
+}
+
+/* ========== FORMS ========== */
+.admin-form {
+    background-color: #f9f9f9;
+    padding: 25px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-family: "Raleway", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texte-noir);
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group textarea {
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    color: var(--texte-noir);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="url"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #db9898;
+    box-shadow: 0 0 0 3px rgba(219, 152, 152, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-group.checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group.checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.form-group.checkbox label {
+    margin-bottom: 0;
+}
+
+/* ========== RATING INPUT ========== */
+.rating-input {
+    display: flex;
+    gap: 15px;
+}
+
+.rating-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rating-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.rating-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+/* ========== SECTION SPLIT LAYOUT ========== */
+.admin-section-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.form-part h3,
+.list-part h3 {
+    font-family: "Sawarabi Mincho", serif;
+    font-size: 20px;
+    color: var(--texte-noir);
+    margin: 0 0 20px 0;
+}
+
+.list-part {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* ========== LISTS ========== */
+.admin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.admin-list-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-list-item span {
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    color: var(--texte-noir);
+    flex: 1;
+}
+
+.list-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-detail-temple,
+.btn-detail-actualite {
+    padding: 6px 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.3s;
+}
+
+.btn-detail-temple:hover,
+.btn-detail-actualite:hover {
+    background: #357abd;
+}
+
+/* ========== MODAL ========== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 95%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.4s ease;
+    font-family: 'Raleway', sans-serif;
+}
+
+.modal-content h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 28px;
+    border-bottom: 3px solid #d4a574;
+    padding-bottom: 12px;
+}
+
+.modal-content p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.modal-content strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #d4a574;
+    transform: scale(1.2);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== AVIS DETAIL ========== */
+#avisDetail {
+    margin-bottom: 20px;
+}
+
+#avisDetail h2 {
+    font-family: "Sawarabi Mincho", serif;
+    font-size: 24px;
+    color: var(--texte-noir);
+    margin: 0 0 15px 0;
+}
+
+#avisDetail .avis-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    font-family: "Raleway", sans-serif;
+    font-size: 14px;
+    color: #666;
+}
+
+#avisDetail .avis-text {
+    font-family: "Raleway", sans-serif;
+    font-size: 15px;
+    color: var(--texte-noir);
+    line-height: 1.6;
+}
+
+/* ========== AVIS SECTION STYLING (USER-LIKE) ========== */
+.avis-section {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.form-new-avis {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+    border: 2px solid #db9898;
+}
+
+.form-new-avis h3 {
+    font-family: "Sawarabi Mincho", serif;
+    font-size: 24px;
+    color: var(--texte-noir);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.obligatoire {
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    color: #b22222;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.form-new-avis .obligatoire {
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    color: #b22222;
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.form-new-avis .form-group {
+    margin-bottom: 20px;
+}
+
+.form-new-avis .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texte-noir);
+    font-size: 16px;
+}
+
+.form-new-avis .form-group input[type="text"],
+.form-new-avis .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: "Raleway", sans-serif;
+    font-size: 16px;
+    color: var(--texte-noir);
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-new-avis .form-group input[type="text"]:focus,
+.form-new-avis .form-group textarea:focus {
+    outline: none;
+    border-color: #db9898;
+    box-shadow: 0 0 8px rgba(219, 152, 152, 0.2);
+}
+
+.form-new-avis .form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-new-avis .rating-input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-new-avis .rating-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-new-avis .rating-item input[type="radio"] {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.form-new-avis .rating-item label {
+    margin: 0;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 16px;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.form-buttons .btn-submit {
+    flex: 0;
+}
+
+/* Aligner les boutons submit dans les formulaires admin */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-form .btn-submit {
+    align-self: flex-end;
+    margin-top: 15px;
+}
+
+/* ========== AFFICHER STATUS COLORS ========== */
+.admin-list-item.afficher-1 {
+    background-color: #d4edda;
+    border-left: 4px solid #28a745;
+}
+
+.admin-list-item.afficher-0 {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons .btn-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-new-avis {
+        padding: 15px;
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .admin-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .admin-sidebar {
+        flex: 0 0 auto;
+    }
+
+    .admin-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .admin-section-split {
+        grid-template-columns: 1fr;
+    }
+
+    .avis-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .admin-header h1 {
+        font-size: 28px;
+    }
+
+    .btn-logout {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-container {
+        padding: 20px 10px;
+    }
+
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+    }
+
+    .nav-btn {
+        min-width: auto;
+    }
+
+    .avis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .avis-actions {
+        flex-direction: column;
+    }
+
+    .btn-validate,
+    .btn-delete,
+    .btn-detail {
+        width: 100%;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+/* ========== AFFICHER STATUS COLORS ========== */
+.admin-list-item.afficher-1 {
+    background-color: #d4edda;
+    border-left: 4px solid #28a745;
+}
+
+.admin-list-item.afficher-0 {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+}

@@ -1,0 +1,501 @@
+/* Liste Avis - Avis alternés gauche/droite avec pagination
+ * Affiche avis clients avec notes, avatars et alternance
+ * Cohérent avec avis.view.php
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  color: var(--texte-noir);
+  background-color: var(--rose-fond);
+  min-height: 100vh;
+}
+
+/* HEADER - Titre et introduction */
+
+h1 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 44px;
+  font-weight: normal;
+  color: var(--texte-noir);
+}
+
+.titre {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+p {
+  font-family: "Raleway", sans-serif;
+  color: var(--texte-noir);
+  font-size: 24px;
+  line-height: 31px;
+}
+
+.p-intro {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.p-intro p {
+  max-width: 1200px;
+  text-align: center;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+/* LISTE AVIS - Alternées gauche/droite avec borders */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 40px 20px 60px;
+}
+
+.avis-section {
+  width: 100%;
+}
+
+.avis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* AVIS ITEM - Boîte blanche, avatar, étoiles, texte */
+
+.avis-item {
+  background-color: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avis-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.avis-left {
+  margin-right: auto;
+  max-width: 90%;
+  border-left: 5px solid var(--orange);
+}
+
+.avis-right {
+  margin-left: auto;
+  max-width: 90%;
+  border-right: 5px solid var(--rouge);
+}
+
+.avis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--rose-fond);
+}
+
+.avis-user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avis-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--rouge));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--texte-blanc);
+  flex-shrink: 0;
+}
+
+.avis-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.avis-user {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--texte-noir);
+}
+
+.avis-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.star {
+  font-size: 22px;
+  color: #ddd;
+}
+
+.star.filled {
+  color: #ffc107;
+}
+
+.note-text {
+  margin-left: 8px;
+  font-size: 18px;
+  color: var(--texte-noir);
+  font-weight: 600;
+}
+
+.avis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+h3 {
+  font-family: "Lora", serif;
+  font-size: 26px;
+  color: var(--texte-noir);
+  font-weight: 600;
+}
+
+.avis-text {
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--texte-noir);
+  text-align: left;
+}
+
+.no-avis {
+  text-align: center;
+  font-size: 22px;
+  color: var(--texte-noir);
+  padding: 60px 20px;
+}
+
+/* PAGINATION - Boutons navigation pages */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  background-color: var(--rouge);
+  color: var(--texte-blanc);
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.pagination-btn:hover {
+  background-color: #8b1a1a;
+  transform: translateY(-2px);
+}
+
+.pagination-numbers {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pagination-number {
+  background-color: white;
+  color: var(--texte-noir);
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.pagination-number:hover {
+  background-color: var(--rose-fond);
+  transform: translateY(-2px);
+}
+
+.pagination-number.active {
+  background-color: var(--orange);
+  color: var(--texte-blanc);
+  font-weight: bold;
+  border-color: var(--orange);
+}
+
+.pagination-dots {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+  padding: 0 5px;
+}
+
+/* RESPONSIVE - Alternance gauche/droite → bloc sur mobile */
+
+@media (max-width: 1400px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  p {
+    font-size: 22px;
+  }
+
+  .avis-item {
+    padding: 28px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  .avis-text {
+    font-size: 19px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    padding: 30px 15px 50px;
+  }
+
+  .avis-left,
+  .avis-right {
+    max-width: 95%;
+  }
+
+  .avis-item {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 900px) {
+  h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  .avis-left,
+  .avis-right {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .avis-left {
+    border-left: none;
+    border-top: 5px solid var(--orange);
+  }
+
+  .avis-right {
+    border-right: none;
+    border-top: 5px solid var(--rouge);
+  }
+
+  .avis-item:hover {
+    transform: translateY(-5px);
+    transform: translateX(0);
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  .avis-text {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+
+  .pagination-btn {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  .pagination-number {
+    font-size: 16px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .titre {
+    padding-top: 40px;
+    padding-bottom: 15px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .p-intro p {
+    padding-top: 15px;
+    padding-bottom: 25px;
+  }
+
+  .avis-list {
+    gap: 25px;
+  }
+
+  .avis-item {
+    padding: 22px;
+    border-radius: 15px;
+  }
+
+  .avis-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .avis-user {
+    font-size: 18px;
+  }
+
+  .star {
+    font-size: 20px;
+  }
+
+  .note-text {
+    font-size: 16px;
+  }
+
+  h3 {
+    font-size: 21px;
+  }
+
+  .avis-text {
+    font-size: 17px;
+    line-height: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .titre {
+    padding-top: 30px;
+    padding-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .main-content {
+    padding: 25px 10px 40px;
+  }
+
+  .avis-list {
+    gap: 20px;
+  }
+
+  .avis-item {
+    padding: 20px;
+  }
+
+  .avis-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .avis-user-info {
+    gap: 12px;
+  }
+
+  .avis-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  .avis-user {
+    font-size: 17px;
+  }
+
+  .avis-rating {
+    gap: 2px;
+  }
+
+  .star {
+    font-size: 18px;
+  }
+
+  .note-text {
+    font-size: 15px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  .avis-text {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .pagination {
+    gap: 8px;
+    margin-top: 40px;
+  }
+
+  .pagination-btn {
+    font-size: 15px;
+    padding: 9px 16px;
+  }
+
+  .pagination-numbers {
+    gap: 6px;
+  }
+
+  .pagination-number {
+    font-size: 15px;
+    padding: 7px 12px;
+  }
+
+  .pagination-dots {
+    font-size: 18px;
+  }
+}

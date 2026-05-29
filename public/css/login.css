@@ -1,0 +1,228 @@
+/*
+    ============================================================
+    PAGE CONNEXION - Formulaire de login utilisateur
+    ============================================================
+    Affiche un formulaire de connexion avec :
+    - Carte blanche centrée (contour)
+    - Champs email/mot de passe
+    - Bouton validation rouge
+    - Liens "Mot de passe oublié" et "Créer un compte"
+    - Responsive mobile/tablette/desktop
+*/
+
+/* MAIN - Layout flex centré sur fond rose */
+main {
+  color: var(--texte-noir);
+  background-color: var(--rose-fond);
+  min-height: calc(100vh - 200px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* CONTENEUR CONNEXION - Flex center */
+.connexion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* CARTE FORMULAIRE - Boîte blanche avec ombre */
+.contour {
+  background-color: white;
+  border-radius: 20px;
+  padding: 50px 60px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 550px;
+  width: 100%;
+}
+
+/* TITRE - Grand titre serif centré */
+h3 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 34px;
+  font-weight: normal;
+  text-align: center;
+  color: var(--texte-noir);
+  margin-bottom: 40px;
+}
+
+/* BLOC OBLIGATOIRE - Notice champs obligatoires */
+.obligatoire {
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  color: var(--rouge);
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+/* FORMULAIRE - Conteneur champs avec gap */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* GROUPE CHAMP - Label + input (flex colonne) */
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* LABELS - Texte champ */
+label {
+  font-family: "Raleway", sans-serif;
+  font-size: 20px;
+  color: var(--texte-noir);
+}
+
+/* CHAMPS TEXTE - Input email/password */
+.txt {
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  padding: 12px 15px;
+  border: 1px solid var(--rose-nav-footer);
+  border-radius: 8px;
+  background-color: var(--rose-fond);
+  color: var(--texte-noir);
+  transition: border-color 0.3s ease;
+}
+
+.txt:focus {
+  outline: none;
+  border-color: var(--rose-titre);
+  background-color: white;
+}
+
+/* BOUTON VALIDATION - Bouton rouge avec hover */
+.validation {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 24px;
+  padding: 15px 30px;
+  background-color: var(--rouge);
+  color: var(--texte-blanc);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.validation:hover {
+  background-color: #8b1a1a;
+  transform: translateY(-2px);
+}
+
+.validation:active {
+  transform: translateY(0);
+}
+
+/* LIENS BAS - Lien mot de passe oublié + créer compte */
+.liens {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+  align-items: center;
+}
+
+.lienmdp,
+.lienpascompte {
+  font-family: "Raleway", sans-serif;
+  font-size: 18px;
+  color: var(--texte-noir);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.lienmdp:hover,
+.lienpascompte:hover {
+  color: var(--rouge);
+  text-decoration: underline;
+}
+
+/* RESPONSIVE - Tablette et mobile */
+@media (max-width: 768px) {
+  main {
+    padding: 30px 15px;
+  }
+
+  .contour {
+    padding: 40px 30px;
+    max-width: 100%;
+  }
+
+  h3 {
+    font-size: 30px;
+    margin-bottom: 30px;
+  }
+
+  label {
+    font-size: 18px;
+  }
+
+  .txt {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .validation {
+    font-size: 22px;
+    padding: 12px 25px;
+  }
+
+  .lienmdp,
+  .lienpascompte {
+    font-size: 16px;
+  }
+}
+
+/* RESPONSIVE - Mobile petit écran */
+
+@media (max-width: 480px) {
+  main {
+    padding: 20px 10px;
+  }
+
+  .contour {
+    padding: 30px 20px;
+    border-radius: 15px;
+  }
+
+  h3 {
+    font-size: 26px;
+    margin-bottom: 25px;
+  }
+
+  .formulaire {
+    gap: 20px;
+  }
+
+  label {
+    font-size: 17px;
+  }
+
+  .txt {
+    font-size: 15px;
+    padding: 10px;
+  }
+
+  .validation {
+    font-size: 20px;
+    padding: 12px 20px;
+  }
+
+  .liens {
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .lienmdp,
+  .lienpascompte {
+    font-size: 15px;
+  }
+}

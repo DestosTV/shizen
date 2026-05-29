@@ -1,0 +1,49 @@
+/*
+    ============================================================
+    PAGE INSCRIPTION - Formulaire d'enregistrement utilisateur
+    ============================================================
+    Affiche un formulaire d'inscription avec :
+    - Hérite de login.css (base commune)
+    - Lien "Accéder à mon compte" (redirection login)
+    - Bouton validation 100% width
+    - Responsive mobile/tablette/desktop
+*/
+
+/* IMPORTE LES STYLES DE LOGIN - Base commune */
+@import url("login.css");
+
+/* LIEN DE RETOUR - Aller à la connexion */
+.link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* TEXTE LIEN - Couleur neutre */
+.link span {
+  color: var(--texte-noir);
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* LIEN LOGIN - Texte rouge avec underline */
+.link-login {
+  color: var(--rouge);
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.ling-login:hover {
+  color: var(--orange);
+}
+
+/* BOUTON VALIDATION - 100% width pour formulaire */
+.validation {
+  width: 100%;
+}

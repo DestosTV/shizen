@@ -1,0 +1,699 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*
+    ============================================================
+    PAGE ACCUEIL - Styles globaux page d'index
+    ============================================================
+    Affiche :
+    - Section intro (titre serif + description)
+    - Section temples/festivals (grille 2 colonnes)
+    - Section saisons (image + articles)
+    - Boutons de navigation
+    - Responsive multiple breakpoints (1900px, 1700px, 1500px, 900px, 768px, 480px)
+*/
+
+/* RESET + MAIN - Main sur fond rose */
+main {
+  color: #1c1c1c;
+  background-color: #fad8dd;
+}
+
+/* INTRO - Titre et description accueil */
+/* INTRO CSS */
+
+h1 {
+  font-family: "Sawarabi Mincho";
+  font-size: 44px;
+  font-weight: normal;
+}
+
+.titre h1 {
+  background-color: var(--rose-titre);
+  border-radius: 15px;
+  width: fit-content;
+  padding: 10px 15px;
+}
+
+.titre {
+  color: var(--texte-blanc);
+  padding-top: 80px;
+  padding-bottom: 330px;
+  display: flex;
+  justify-content: center;
+}
+
+.titre-image {
+  background-image: url(../img/index/accueil.jpg);
+  background-size: cover;
+  background-position: center;
+  height: auto;
+}
+
+p {
+  font-family: "Raleway", sans-serif;
+  color: var(--texte-noir);
+  font-size: 24px;
+  line-height: 31px;
+}
+
+.p-intro {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.p-intro p {
+  max-width: 1200px;
+  text-align: center;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+/* SECTION 1 - Temples et festivals (grille 2 colonnes) */
+/* FIRST PART CSS */
+
+.first-part {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+h2 {
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 34px;
+  font-weight: normal;
+  padding-bottom: 10px;
+  padding-left: 10px;
+}
+
+h3 {
+  font-family: "Lora", serif;
+  font-size: 30px;
+  color: var(--texte-blanc);
+  font-weight: normal;
+  padding: 0 10px 10px 10px;
+}
+
+.classement1 {
+  grid-area: 1 / 1 / 2 / 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.article-temple {
+  display: flex;
+  margin: 10px;
+}
+
+.temple-link:hover .art-containt {
+  background: var(--rouge);
+  box-shadow: 0 2px 10px rgba(210, 105, 30, 0.15);
+  transform: translateY(-2px) scale(1.01);
+}
+
+.art-containt {
+  background-color: var(--orange);
+  height: fit-content;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s,
+    transform 0.18s;
+}
+
+.container-article-temple {
+  display: grid;
+  grid-template: 50% 50% / 1fr auto;
+}
+
+.temple-link {
+  text-decoration: none;
+  color: inherit;
+  display: contents;
+}
+
+.art1 {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.art2 {
+  grid-area: 1 / 2 / 2 / 3;
+  align-items: flex-end;
+}
+
+.art3 {
+  grid-area: 2 / 2 / 3 / 3;
+  align-items: flex-start;
+}
+
+.art-img1 {
+  max-width: 450px;
+  height: auto;
+  width: 100%;
+}
+
+.art-img2,
+.art-img3 {
+  max-width: 350px;
+  height: auto;
+  width: 100%;
+}
+
+.description {
+  font-size: 22px;
+  font-weight: normal;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.description-temple {
+  color: var(--texte-blanc);
+  padding: 10px;
+  max-width: 450px;
+  word-wrap: break-word;
+}
+
+.festival {
+  grid-area: 1 / 2 / 2 / 3;
+  padding: 20px;
+  border-left: var(--texte-noir) 1px solid;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+}
+
+.festival-left {
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+.festival-right {
+  grid-area: 1 / 2 / 2 / 3;
+  display: flex;
+  align-items: center;
+}
+
+#fest-img1 {
+  max-width: 400px;
+  height: auto;
+  padding-bottom: 15px;
+}
+
+#fest-img2 {
+  max-width: 300px;
+  height: auto;
+  padding: 20px;
+}
+
+#titre-festival {
+  color: var(--texte-noir);
+  padding-left: 0;
+}
+
+.festival h2 {
+  padding-left: 10px;
+}
+
+h4 {
+  font-family: "Lora", serif;
+  font-size: 22px;
+  font-weight: normal;
+  padding-bottom: 10px;
+}
+
+#fest-date {
+  font-style: italic;
+  padding-top: 10px;
+}
+
+/* SECTION 2 - Bouton navigation vers autres sections */
+/* SECOND PART CSS */
+
+.second-part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.second-part button {
+  background-color: var(--rouge);
+  border: none;
+  color: var(--texte-blanc);
+  font-family: "Sawarabi Mincho", serif;
+  font-size: 34px;
+  border-radius: 18px;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s,
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.second-part button:hover {
+  background-color: var(--orange);
+  color: var(--texte-blanc);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 16px rgba(210, 105, 30, 0.15);
+}
+
+/* SECTION 3 - Saisons (photo + articles) */
+/* THIRD PART CSS */
+
+.third-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 90%;
+}
+
+.saison-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  /* Reset des styles de lien */
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.saison-link:hover {
+  transform: scale(1.02);
+  filter: brightness(0.95);
+  text-decoration: none;
+  color: inherit;
+}
+
+.saison-link:focus {
+  outline: none;
+  text-decoration: none;
+}
+
+.third-part h2 {
+  padding-left: 0;
+}
+
+#saison-actuelle {
+  background-color: var(--rose-titre);
+  color: var(--texte-blanc);
+  width: fit-content;
+  height: fit-content;
+  padding: 5px 15px;
+  border-radius: 10px;
+  margin-top: auto;
+  margin-bottom: 50px;
+}
+
+.photo-saison {
+  display: flex;
+  justify-content: center;
+  background-image: url(../img/index/kyoto.jpg);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  max-width: 90%;
+  height: 500px;
+}
+
+figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+figcaption {
+  text-align: left;
+  font-size: 18px;
+  width: 750px;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+sub {
+  text-align: left;
+  font-size: 18px;
+}
+
+.legende {
+  width: 750px;
+  max-width: 90%;
+}
+
+.article-saison {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90%;
+}
+
+.article-saison p {
+  max-width: 90%;
+  padding: 30px 30px 50px 30px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+/* RESPONSIVE - Multiples breakpoints (1900px à 480px) */
+/* RESPONSIVE FIRST PART */
+
+@media (max-width: 1900px) {
+  .first-part {
+    padding: 0 30px;
+  }
+
+  .art-img1 {
+    max-width: 380px;
+  }
+
+  .art-img2,
+  .art-img3 {
+    max-width: 300px;
+  }
+
+  .description-temple {
+    max-width: 380px;
+  }
+
+  #fest-img1 {
+    max-width: 350px;
+  }
+
+  #fest-img2 {
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 1700px) {
+  .art-img1 {
+    max-width: 350px;
+  }
+
+  .art-img2,
+  .art-img3 {
+    max-width: 270px;
+  }
+
+  .description-temple {
+    max-width: 350px;
+  }
+
+  #fest-img1 {
+    max-width: 320px;
+  }
+
+  #fest-img2 {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 1500px) {
+  .first-part {
+    padding: 0 20px;
+    gap: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .classement1 {
+    justify-content: center;
+  }
+
+  .classement1,
+  .festival {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 27px;
+  }
+
+  p {
+    font-size: 22px;
+  }
+
+  .second-part button {
+    font-size: 30px;
+  }
+
+  .container-article-temple {
+    grid-template: auto / 1fr;
+  }
+
+  .art1,
+  .art2,
+  .art3 {
+    grid-area: auto;
+  }
+
+  .art-img1 {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .art-img2,
+  .art-img3 {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .description-temple {
+    max-width: 100%;
+  }
+
+  .festival-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-left,
+  .festival-right {
+    grid-area: auto;
+  }
+
+  #fest-img1 {
+    max-width: 100%;
+    width: 100%;
+    padding-bottom: 15px;
+  }
+
+  #fest-img2 {
+    max-width: 100%;
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .second-part button {
+    font-size: 28px;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .container-article-temple {
+    grid-template: auto / 1fr;
+  }
+
+  .art1,
+  .art2,
+  .art3 {
+    grid-area: auto;
+  }
+
+  .art-img1,
+  .art-img2,
+  .art-img3 {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .festival-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-left,
+  .festival-right {
+    grid-area: auto;
+  }
+
+  #fest-img1,
+  #fest-img2 {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .first-part {
+    grid-template-columns: 1fr;
+    padding: 0 15px;
+  }
+
+  .classement1 {
+    justify-content: center;
+  }
+
+  .classement1,
+  .festival {
+    grid-area: auto;
+  }
+
+  .festival {
+    border-left: none;
+  }
+
+  .second-part {
+    padding-top: 0;
+  }
+
+  h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 28px;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  h3 {
+    font-size: 25px;
+    text-align: center;
+  }
+
+  h4 {
+    font-size: 19px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 20px;
+  }
+
+  sub {
+    font-size: 16px;
+  }
+
+  .second-part button {
+    font-size: 28px;
+    padding: 10px 15px;
+  }
+
+  .article-saison p {
+    width: 90%;
+    max-width: 600px;
+    padding: 25px;
+  }
+
+  .legende {
+    width: 90%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+
+  h3 {
+    font-size: 23px;
+  }
+
+  h4 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  sub {
+    font-size: 15px;
+  }
+
+  .second-part button {
+    font-size: 26px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 21px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  sub {
+    font-size: 14px;
+  }
+
+  .second-part button {
+    font-size: 24px;
+    padding: 7px 10px;
+  }
+
+  .article-saison p {
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+  }
+
+  .legende {
+    width: 100%;
+    max-width: 350px;
+  }
+}
